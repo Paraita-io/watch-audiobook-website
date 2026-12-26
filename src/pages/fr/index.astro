@@ -1,0 +1,40 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { site } from '../../config/site';
+
+const locale = 'fr' as const;
+const description = 'Synchronisez vos livres audio M4B de l’iPhone vers l’Apple Watch, choisissez vos chapitres et écoutez hors ligne en courant. Reprenez à votre position avec StrideBooks.';
+const appJSON = {
+  '@context': 'https://schema.org',
+  '@type': 'MobileApplication',
+  name: 'StrideBooks',
+  operatingSystem: 'iOS, watchOS',
+  applicationCategory: 'MusicApplication',
+  description,
+  offers: [
+    { '@type': 'Offer', price: '0', priceCurrency: 'EUR', name: 'Gratuit' },
+    { '@type': 'Offer', price: '1.99', priceCurrency: 'EUR', name: 'Bibliothèque Watch illimitée, achat unique' },
+  ],
+  publisher: { '@type': 'Organization', name: site.publisher, url: site.url },
+};
+---
+<SiteLayout locale={locale} pageId="home" title="Emportez votre livre audio en courant" description={description}>
+  <Fragment slot="head"><script type="application/ld+json" set:html={JSON.stringify(appJSON)} /></Fragment>
+  <section class="home-hero">
+    <div class="hero-copy">
+      <span class="eyebrow">Livres audio · iPhone vers Apple Watch</span>
+      <h1>Laissez le téléphone.<br /><em>Gardez l’histoire.</em></h1>
+      <p>Emportez le livre que vous aimez pour votre prochaine sortie. Synchronisez-le depuis l’iPhone, écoutez hors ligne sur l’Apple Watch et reprenez où vous en étiez.</p>
+      <div class="hero-actions"><a class="button" href={site.appStoreURL} rel="noopener noreferrer">{site.appIsReleased ? 'Télécharger StrideBooks' : 'Trouver StrideBooks sur l’App Store'} <span aria-hidden="true">↗</span></a><a class="button button-ghost" href="#comment-ca-marche">Comment ça marche <span aria-hidden="true">↓</span></a></div>
+      <p class="hero-note">VOTRE PROCHAIN CHAPITRE VOUS ATTEND DEHORS</p>
+    </div>
+    <div class="hero-art" role="img" aria-label="Apple Watch affichant un lecteur de livre audio sur un fond vert sombre">
+      <span class="moon"></span><span class="orbit"></span><span class="orbit orbit-two"></span><div class="watch"><div class="watch-screen"><div class="play-disc">▶</div><small>EN COURS</small><strong>Le prochain chapitre</strong></div></div><div class="soundline" aria-hidden="true">{Array.from({ length: 24 }, (_, i) => <span style={`opacity:${0.38 + (i % 4) * 0.14}`}></span>)}</div>
+    </div>
+  </section>
+  <div class="ticker"><div class="ticker-inner"><span><b>01</b> Importez depuis l’iPhone</span><span><b>02</b> Livre entier ou chapitres</span><span><b>03</b> Courez sans téléphone</span><span><b>04</b> Reprenez votre écoute</span></div></div>
+  <section class="section" aria-labelledby="features-title"><div class="section-heading"><span class="eyebrow">Pensé pour l’écoute</span><h2>Votre livre, prêt<br />à vous suivre.</h2><p>StrideBooks simplifie la préparation et l’écoute, du premier transfert à votre prochaine sortie.</p></div><div class="feature-grid"><article class="feature-card"><span class="feature-icon">↗</span><h3>Transfert en arrière-plan</h3><p>Envoyez un gros fichier M4B de l’iPhone vers votre Watch jumelée, avec une progression et une vérification finale.</p></article><article class="feature-card"><span class="feature-icon">≡</span><h3>Livre entier ou chapitres</h3><p>Emportez toute l’histoire ou sélectionnez des chapitres lorsque le fichier source fournit des repères utilisables.</p></article><article class="feature-card"><span class="feature-icon">◷</span><h3>Écoute hors ligne et reprise</h3><p>Le livre est lu depuis l’Apple Watch. Votre position vous attend pour la prochaine séance.</p></article></div></section>
+  <section class="section" id="comment-ca-marche" aria-labelledby="how-title"><div class="section-heading"><span class="eyebrow">Un transfert tout simple</span><h2>Trois étapes pour<br />courir sans iPhone.</h2></div><div class="steps"><article class="step"><span class="step-num">ÉTAPE 01</span><h3>Ajoutez votre livre</h3><p>Choisissez un fichier M4B ou M4A dans Fichiers sur iPhone.</p></article><article class="step"><span class="step-num">ÉTAPE 02</span><h3>Choisissez quoi synchroniser</h3><p>Envoyez le livre entier ou choisissez le premier et le dernier chapitre.</p></article><article class="step"><span class="step-num">ÉTAPE 03</span><h3>Lancez la lecture sur Watch</h3><p>Laissez l’iPhone derrière vous. Votre position suit le livre.</p></article></div></section>
+  <section class="pricing-wrap" aria-labelledby="price-title"><div class="pricing"><div><span class="eyebrow">Commencez gratuitement. Gardez-en plus si vous le souhaitez.</span><h2 id="price-title">Votre bibliothèque.<br />Votre choix.</h2><p>Essayez un livre audio à la fois sur Apple Watch. Supprimez-le quand vous voulez faire de la place.</p></div><div class="pricing-options"><div class="price-option"><span class="price-tag">GRATUIT</span><strong>Un livre sur Watch</strong><span>Remplacez-le quand vous le souhaitez. Chapitres inclus.</span></div><div class="price-option paid"><span class="price-tag">1,99 € · UNE FOIS</span><strong>Bibliothèque Watch illimitée</strong><span>Gardez autant de livres que l’espace disponible le permet. Sans abonnement.</span></div></div></div></section>
+  <section class="last-cta"><span class="eyebrow">Votre prochain chapitre vous attend</span><h2>Emportez l’histoire<br /><em>dehors.</em></h2><a class="button" href={site.appStoreURL} rel="noopener noreferrer">{site.appIsReleased ? 'Télécharger StrideBooks' : 'Trouver sur l’App Store'} <span aria-hidden="true">↗</span></a></section>
+</SiteLayout>

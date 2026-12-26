@@ -1,0 +1,87 @@
+---
+import { routeFor, site, type Locale, type PageID } from '../config/site';
+import '../styles/global.css';
+
+const { locale, pageId, title, description } = Astro.props as {
+  locale: Locale;
+  pageId: PageID;
+  title: string;
+  description: string;
+};
+const french = locale === 'fr';
+const canonical = new URL(routeFor(pageId, locale), site.url).toString();
+const alternateEnglish = new URL(routeFor(pageId, 'en'), site.url).toString();
+const alternateFrench = new URL(routeFor(pageId, 'fr'), site.url).toString();
+const nav = [
+  { id: 'home' as const, en: 'The app', fr: 'L’app' },
+  { id: 'support' as const, en: 'Support', fr: 'Assistance' },
+  { id: 'privacy' as const, en: 'Privacy', fr: 'Confidentialité' },
+];
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#111713" />
+    <meta name="description" content={description} />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="en" href={alternateEnglish} />
+    <link rel="alternate" hreflang="fr" href={alternateFrench} />
+    <link rel="alternate" hreflang="x-default" href={alternateEnglish} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>{title} · {site.name}</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={`${title} · ${site.name}`} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={french ? 'fr_FR' : 'en_US'} />
+    <meta name="twitter:card" content="summary" />
+    <slot name="head" />
+    <script type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'Organization',
+      name: site.publisher,
+      url: site.url,
+      email: site.email,
+      address: { '@type': 'PostalAddress', streetAddress: 'BP 111844', postalCode: '98709', addressLocality: 'Mahina', addressRegion: 'Tahiti', addressCountry: 'PF' },
+    })} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{french ? 'Aller au contenu' : 'Skip to content'}</a>
+    <header class="site-header">
+      <a class="wordmark" href={routeFor('home', locale)} aria-label="StrideBooks home">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>Stride<span>Books</span></span>
+      </a>
+      <nav class="main-nav" aria-label={french ? 'Navigation principale' : 'Main navigation'}>
+        {nav.map((item) => <a href={routeFor(item.id, locale)}>{french ? item.fr : item.en}</a>)}
+      </nav>
+      <div class="header-actions">
+        <a class="language-link" href={routeFor(pageId, locale === 'en' ? 'fr' : 'en')} lang={locale === 'en' ? 'fr' : 'en'}>{locale === 'en' ? 'FR' : 'EN'}</a>
+        <a class="button button-small button-lime" href={site.appStoreURL} rel="noopener noreferrer">{site.appIsReleased ? (french ? 'Télécharger' : 'Get the app') : (french ? 'Voir sur l’App Store' : 'Find on App Store')} <span aria-hidden="true">↗</span></a>
+      </div>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="site-footer">
+      <div class="footer-top">
+        <a class="wordmark footer-brand" href={routeFor('home', locale)}><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span><span>Stride<span>Books</span></span></a>
+        <p>{french ? 'Votre prochain chapitre vous attend dehors.' : 'Your next chapter is waiting outside.'}</p>
+        <a class="button button-lime" href={site.appStoreURL} rel="noopener noreferrer">{site.appIsReleased ? (french ? 'Télécharger StrideBooks' : 'Get StrideBooks') : (french ? 'Trouver sur l’App Store' : 'Find on the App Store')} <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="footer-bottom">
+        <small>© {new Date().getFullYear()} {site.publisher}</small>
+        <nav aria-label={french ? 'Pages légales' : 'Legal pages'}>
+          <a href={routeFor('privacy', locale)}>{french ? 'Confidentialité' : 'Privacy'}</a>
+          <a href={routeFor('data-use', locale)}>{french ? 'Données' : 'Data use'}</a>
+          <a href={routeFor('privacy-choices', locale)}>{french ? 'Vos choix' : 'Privacy choices'}</a>
+          <a href={routeFor('terms', locale)}>{french ? 'Conditions' : 'Terms'}</a>
+          <a href={routeFor('support', locale)}>{french ? 'Contact' : 'Contact'}</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

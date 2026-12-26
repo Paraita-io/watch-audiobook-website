@@ -1,0 +1,22 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { pageIDs, routeFor, type PageID } from '../config/site';
+import { getLegalPage } from '../content/pages';
+
+export function getStaticPaths() {
+  return pageIDs.map((id) => ({ params: { page: routeFor(id, 'en').split('/').filter(Boolean).at(-1) }, props: { id } }));
+}
+
+const { id } = Astro.props as { id: Exclude<PageID, 'home'> };
+const page = getLegalPage('en', id);
+---
+<SiteLayout locale="en" pageId={id} title={page.title} description={page.description}>
+  <article class="page-shell">
+    <span class="eyebrow">StrideBooks · {id === 'support' ? 'Help and information' : 'Information'}</span>
+    <h1>{page.title}</h1>
+    <p class="page-lead">{page.lead}</p>
+    {id !== 'support' && <p class="document-date">Last updated: <time datetime="2026-12-25">December 25, 2026</time></p>}
+    {id === 'support' && <div class="contact-card"><strong>Paraita.io</strong><a href="mailto:paraita@paraita.io">paraita@paraita.io</a><p>BP 111844, 98709 Mahina, Tahiti, French Polynesia</p></div>}
+    {page.sections.map((section) => <section class="legal-section"><h2>{section.heading}</h2>{section.paragraphs?.map((paragraph) => <p set:html={paragraph} />)}{section.bullets && <ul>{section.bullets.map((bullet) => <li set:html={bullet} />)}</ul>}</section>)}
+  </article>
+</SiteLayout>
